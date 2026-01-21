@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delivery Time Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🚚 Delivery Time Prediction</h1>
+
+    <form method="POST">
+        <input name="distance_km" placeholder="Distance (km)" required>
+        <input name="preparation_time_min" placeholder="Preparation Time (min)" required>
+        <input name="courier_experience_yrs" placeholder="Courier Experience (yrs)" required>
+
+        <select name="time_of_day">
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+            <option>Night</option>
+        </select>
+
+        <select name="weather">
+            <option>Clear</option>
+            <option>Rainy</option>
+            <option>Stormy</option>
+        </select>
+
+        <select name="traffic_level">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <select name="vehicle_type">
+            <option>Bike</option>
+            <option>Scooter</option>
+            <option>Car</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Estimated Delivery Time: {{ prediction }} minutes</h2>
+    {% endif %}
+</div>
+</body>
+</html>
+
